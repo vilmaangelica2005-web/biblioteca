@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entre Páginas | Demo Proyecto</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;600;900&family=Inter:wght@400;700&display=swap');
+    :root { --primary-blue: #0A4E78; --primary-dark: #073B5E; --accent-gold: #FFD700; }
+    body { font-family: 'Inter', sans-serif; background-color: #f8fafc; scroll-behavior: smooth; }
+    h1, h2, h3, .font-serif { font-family: 'Crimson Pro', serif; }
+    header { background: linear-gradient(135deg, var(--primary-dark), var(--primary-blue)); box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+    .active-link { color: var(--accent-gold) !important; border-bottom: 2px solid var(--accent-gold); }
+    .book-container { width: 60px; height: 45px; position: relative; perspective: 1000px; }
+    .book-cover { width: 30px; height: 45px; background: var(--accent-gold); position: absolute; left: 0; border-radius: 2px 5px 5px 2px; transform-origin: right; animation: bookOpen 3s infinite ease-in-out; border: 1px solid rgba(0,0,0,0.2); }
+    .book-pages { width: 28px; height: 40px; background: white; position: absolute; left: 2px; top: 2.5px; box-shadow: 2px 2px 5px rgba(0,0,0,0.1); }
+    @keyframes bookOpen { 0%, 100% { transform: rotateY(0deg); } 50% { transform: rotateY(-160deg); } }
+    #tienda-section, #floating-cart-btn { display: none; }
+    .fade-in { animation: fadeIn 0.8s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    #floating-cart-btn { position: fixed; bottom: 30px; right: 30px; background: var(--accent-gold); color: var(--primary-dark); width: 70px; height: 70px; border-radius: 50%; z-index: 1000; border: 4px solid white; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+    
+    /* Estilo del Voucher */
+    .voucher-box { text-align: left; font-family: 'Courier New', Courier, monospace; border: 2px dashed #ccc; padding: 15px; background: #fff; color: #333; }
+  </style>
+</head>
+<body>
+  <header class="sticky top-0 z-[1000] py-4 text-white">
+    <div class="container mx-auto px-6 flex items-center justify-between">
+      <div class="logo flex items-center gap-3 cursor-pointer" onclick="location.reload()">
+        <i class="fas fa-feather-alt text-amber-400 text-2xl"></i>
+        <h1 class="text-3xl font-black italic tracking-tighter">Entre <span class="text-amber-400">Páginas</span></h1>
+      </div>
+      <nav class="nav-links hidden md:block">
+        <ul class="flex gap-8 text-xs font-bold uppercase tracking-widest">
+          <li><a href="#" onclick="showSection('biblioteca-content', this)" class="active-link pb-1">Biblioteca</a></li>
+          <li><a href="#" onclick="showSection('tienda-section', this)" class="text-amber-400 pb-1">Tienda Mágica</a></li>
+          <li><a href="#footer" class="pb-1">Explorar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="biblioteca-content" class="fade-in">
+    <section class="bg-slate-900 py-24 relative overflow-hidden text-center text-white">
+      <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/paper-fibers.png')]"></div>
+      <h2 class="text-5xl mb-6">El refugio de los lectores</h2>
+      <p class="text-amber-400 text-xl font-serif italic">"No hay amigo tan leal como un libro."</p>
+      <div class="mt-12 max-w-lg mx-auto bg-white/10 p-8 rounded-3xl border border-white/20 backdrop-blur-lg">
+        <div id="carousel">
+          <img src="https://m.media-amazon.com/images/I/91CcrfPNjSL._SL1500_.jpg" class="h-80 mx-auto rounded-lg shadow-2xl">
+          <h3 class="text-2xl mt-6 font-bold">Culpa Mía</h3>
+          <p class="text-slate-400 uppercase tracking-widest text-xs mt-2">Mercedes Ron</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalogo" class="py-20 container mx-auto px-6">
+      <h2 class="text-4xl font-black mb-12 text-slate-800 tracking-tighter uppercase italic">Nuestro Legado</h2>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm hover:shadow-2xl transition-all group">
+          <div class="overflow-hidden rounded-xl mb-6 bg-slate-50">
+            <img src="https://m.media-amazon.com/images/I/91CcrfPNjSL._SL1500_.jpg" class="h-64 w-full object-contain group-hover:scale-110 transition duration-500">
+          </div>
+          <h3 class="font-bold text-xl">Culpa Mía</h3>
+          <button onclick="solicitar('Culpa Mía')" class="mt-6 w-full py-3 border-2 border-slate-800 rounded-xl font-bold hover:bg-slate-800 hover:text-white transition">Solicitar Préstamo</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section id="tienda-section" class="fade-in py-20 bg-slate-50">
+    <div class="container mx-auto px-6 text-center">
+      <h2 class="text-5xl font-black mb-4">La Librería <span class="text-blue-700">Privada</span></h2>
+      <p class="text-slate-500 mb-16 font-serif italic text-xl">"Ediciones únicas para almas coleccionistas."</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div class="bg-white p-8 rounded-[40px] shadow-xl border border-white flex flex-col items-center">
+          <img src="https://www.libreriaespanola.com/wp-content/uploads/2022/05/05057347.jpg" class="h-72 mb-8 drop-shadow-2xl">
+          <h3 class="text-2xl font-black">A Través de Mi Ventana</h3>
+          <p class="text-3xl font-black text-blue-900 my-4">S/ 42.00</p>
+          <button onclick="comprarTienda('A Través de Mi Ventana', 42.00)" class="w-full bg-blue-800 text-white py-4 rounded-2xl font-bold shadow-lg hover:bg-blue-950 transition">Comprar Ahora</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <button id="floating-cart-btn" onclick="verCarrito()" class="flex items-center justify-center">
+    <i class="fas fa-shopping-basket"></i>
+    <span id="cart-count" class="absolute -top-1 -right-1 bg-red-600 text-white text-xs w-6 h-6 rounded-full flex items-center justify-center border-2 border-white">0</span>
+  </button>
+
+  <footer id="footer" class="bg-slate-950 text-white pt-20 pb-12 overflow-hidden">
+    <div class="container mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16 text-center md:text-left">
+        <div class="flex flex-col items-center md:items-start">
+          <h2 class="text-3xl font-black italic text-amber-400 mb-6">Entre Páginas</h2>
+          <div class="book-container mb-6">
+            <div class="book-cover"><div class="book-pages"></div></div>
+          </div>
+          <p class="text-slate-500 text-sm leading-relaxed italic max-w-[200px]">"Un libro es un sueño que tienes en tus manos."</p>
+        </div>
+        <div>
+          <h3 class="text-amber-400 font-bold mb-6 tracking-widest uppercase text-xs">Explorar Mundos</h3>
+          <ul class="text-slate-400 text-sm space-y-4">
+            <li class="hover:text-white cursor-pointer transition flex items-center gap-2 justify-center md:justify-start"><i class="fas fa-magic text-[10px]"></i> Realismo Mágico</li>
+            <li class="hover:text-white cursor-pointer transition flex items-center gap-2 justify-center md:justify-start"><i class="fas fa-heart text-[10px]"></i> Novela Romántica</li>
+            <li class="hover:text-white cursor-pointer transition flex items-center gap-2 justify-center md:justify-start"><i class="fas fa-user-secret text-[10px]"></i> Misterio y Suspenso</li>
+          </ul>
+        </div>
+        <div class="bg-white/5 p-6 rounded-2xl border border-white/10">
+          <h3 class="text-amber-400 font-bold mb-4 text-xs uppercase tracking-widest">Inspiración Diaria</h3>
+          <p id="frase-dia" class="text-lg font-serif italic leading-snug">"Leer es vivir mil vidas antes de morir."</p>
+          <p class="text-slate-500 text-[10px] mt-4 uppercase tracking-tighter">— Pensamiento Literario —</p>
+        </div>
+        <div class="flex flex-col items-center md:items-start">
+          <h3 class="text-amber-400 font-bold mb-6 text-xs uppercase tracking-widest">Comunidad</h3>
+          <p class="text-slate-400 text-xs mb-6">Únete a nuestra conversación en redes sociales.</p>
+          <div class="flex gap-6">
+            <a href="#" class="text-white hover:text-amber-400 text-2xl transition"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="text-white hover:text-amber-400 text-2xl transition"><i class="fab fa-facebook-p"></i></a>
+            <a href="#" class="text-white hover:text-amber-400 text-2xl transition"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-white/5 pt-10 text-center">
+        <p class="text-slate-600 text-[10px] uppercase tracking-[4px] mb-4">Proyecto Académico 2026</p>
+        <button onclick="window.scrollTo({top:0, behavior:'smooth'})" class="text-slate-400 text-xs hover:text-amber-400 transition flex items-center gap-2 mx-auto justify-center">
+          <i class="fas fa-chevron-up"></i> REGRESAR AL CIELO DE PÁGINAS
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navegación
+    function showSection(id, el) {
+      document.getElementById('biblioteca-content').style.display = (id === 'biblioteca-content' ? 'block' : 'none');
+      document.getElementById('tienda-section').style.display = (id === 'tienda-section' ? 'block' : 'none');
+      document.getElementById('floating-cart-btn').style.display = (id === 'tienda-section' ? 'flex' : 'none');
+      document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active-link'));
+      el.classList.add('active-link');
+    }
+
+    // Lógica Común para pedir datos
+    async function solicitarDatosPersona(tituloAccion) {
+      const { value: formValues } = await Swal.fire({
+        title: tituloAccion,
+        html:
+          '<input id="swal-name" class="swal2-input" placeholder="Nombre Completo">' +
+          '<input id="swal-dni" class="swal2-input" placeholder="DNI">' +
+          '<input id="swal-phone" class="swal2-input" placeholder="Celular">',
+        focusConfirm: false,
+        showCancelButton: true,
+        confirmButtonText: 'Siguiente',
+        preConfirm: () => {
+          const nombre = document.getElementById('swal-name').value;
+          const dni = document.getElementById('swal-dni').value;
+          const celular = document.getElementById('swal-phone').value;
+          if (!nombre || !dni || !celular) {
+            Swal.showValidationMessage('Por favor llena todos los campos');
+          }
+          return { nombre, dni, celular };
+        }
+      });
+      return formValues;
+    }
+
+    // Funcionalidad de Préstamo
+    async function solicitar(libro) {
+      const datos = await solicitarDatosPersona('Datos del Lector');
+      if (!datos) return;
+
+      const { value: fechas } = await Swal.fire({
+        title: 'Detalles del Préstamo',
+        html:
+          '<label class="text-xs">Día de Préstamo:</label>' +
+          '<input id="swal-date" type="date" class="swal2-input">' +
+          '<input id="swal-days" type="number" class="swal2-input" placeholder="¿Cuántos días se lo llevará?">',
+        focusConfirm: false,
+        preConfirm: () => {
+          const fecha = document.getElementById('swal-date').value;
+          const dias = document.getElementById('swal-days').value;
+          if (!fecha || !dias) {
+            Swal.showValidationMessage('Completa los detalles del tiempo');
+          }
+          return { fecha, dias };
+        }
+      });
+
+      if (fechas) {
+        Swal.fire({
+          title: 'VOUCHER DE PRÉSTAMO',
+          html: `
+            <div class="voucher-box">
+              <p><strong>ENTRE PÁGINAS S.A.C</strong></p>
+              <p>-------------------------</p>
+              <p><strong>LIBRO:</strong> ${libro}</p>
+              <p><strong>LECTOR:</strong> ${datos.nombre}</p>
+              <p><strong>DNI:</strong> ${datos.dni}</p>
+              <p><strong>CELULAR:</strong> ${datos.celular}</p>
+              <p><strong>FECHA SALIDA:</strong> ${fechas.fecha}</p>
+              <p><strong>DURACIÓN:</strong> ${fechas.dias} días</p>
+              <p>-------------------------</p>
+              <p class="text-center">¡Cuide el libro!</p>
+            </div>`,
+          icon: 'success'
+        });
+      }
+    }
+
+    // Funcionalidad de Venta (Tienda)
+    async function comprarTienda(producto, precio) {
+      const datos = await solicitarDatosPersona('Datos del Comprador');
+      if (!datos) return;
+
+      Swal.fire({
+        title: 'VOUCHER DE VENTA',
+        html: `
+          <div class="voucher-box">
+            <p><strong>ENTRE PÁGINAS S.A.C</strong></p>
+            <p>-------------------------</p>
+            <p><strong>CLIENTE:</strong> ${datos.nombre}</p>
+            <p><strong>DNI:</strong> ${datos.dni}</p>
+            <p><strong>CELULAR:</strong> ${datos.celular}</p>
+            <p><strong>PRODUCTO:</strong> ${producto}</p>
+            <p><strong>TOTAL:</strong> S/ ${precio.toFixed(2)}</p>
+            <p>-------------------------</p>
+            <p>FECHA: ${new Date().toLocaleDateString()}</p>
+            <p class="text-center">¡Gracias por su compra!</p>
+          </div>`,
+        icon: 'success'
+      });
+    }
+
+    // Frases Dinámicas
+    const frases = [
+      '"La lectura es a la mente lo que el ejercicio al cuerpo."',
+      '"Un libro es un regalo que puedes abrir una y otra vez."',
+      '"Leer es respirar cuando el aire se siente pesado."',
+      '"Estar a solas con un libro es el mejor tipo de soledad."',
+      '"Donde se abre un libro, se cierra una herida."',
+      '"La literatura es la forma más agradable de ignorar la vida."'
+    ];
+
+    window.onload = () => {
+      document.getElementById('frase-dia').innerText = frases[Math.floor(Math.random() * frases.length)];
+    };
+  </script>
+</body>
+</html>

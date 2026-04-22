@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entre Páginas</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body{
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg,#e0f2fe,#bfdbfe,#dbeafe);
+    color:#1e3a8a;
+}
+
+.title{
+    font-family: 'Playfair Display', serif;
+}
+
+.glass{
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(10px);
+    border-radius:20px;
+}
+
+.card:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(59,130,246,0.3);
+    transition:0.3s;
+}
+
+.btn{
+    background:#3b82f6;
+    color:white;
+    padding:12px 25px;
+    border-radius:30px;
+    transition:0.3s;
+    display:inline-block;
+}
+
+.btn:hover{
+    background:#60a5fa;
+}
+
+.sparkle::after{
+    content:"✨";
+    margin-left:5px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<header class="glass shadow-md fixed w-full z-50">
+    <div class="max-w-7xl mx-auto flex justify-between items-center p-4">
+
+        <h1 class="title text-2xl sparkle">Entre Páginas</h1>
+
+        <nav class="hidden md:flex gap-6">
+            <a href="index.html">Inicio</a>
+            <a href="biblioteca.html">Biblioteca</a> <!-- 🔥 CONECTADO -->
+            <a href="#">Eventos</a>
+            <a href="login.html">Login</a>
+        </nav>
+
+        <button id="menu-btn" class="md:hidden text-xl">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+
+    <!-- mobile -->
+    <div id="mobile-menu" class="hidden flex-col text-center pb-4">
+        <a href="index.html">Inicio</a>
+        <a href="biblioteca.html">Biblioteca</a> <!-- 🔥 -->
+        <a href="#">Eventos</a>
+        <a href="login.html">Login</a>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="h-screen flex flex-col justify-center items-center text-center px-6">
+
+    <h2 class="title text-5xl mb-4 sparkle">
+        Tu rincón de lectura
+    </h2>
+
+    <p class="opacity-70 max-w-md mb-6">
+        Un espacio donde las historias cobran vida y cada página es una nueva emoción.
+    </p>
+
+    <!-- 🔥 BOTÓN PRINCIPAL CONECTADO -->
+    <a href="biblioteca.html" class="btn">
+        Explorar Biblioteca 📚
+    </a>
+
+</section>
+
+<!-- LIBROS -->
+<section class="py-16 max-w-6xl mx-auto px-4">
+
+    <h3 class="title text-3xl text-center mb-10 sparkle">
+        Recomendados para ti
+    </h3>
+
+    <div class="grid md:grid-cols-3 gap-8">
+
+        <div class="glass p-4">
+            <img src="https://m.media-amazon.com/images/I/91CcrfPNjSL._SL1500_.jpg" class="rounded-lg mb-4">
+            <h4 class="font-semibold">Culpa Mía</h4>
+            <p class="text-sm opacity-60">Romance juvenil</p>
+
+            <!-- 🔥 LINK A BIBLIOTECA -->
+            <a href="biblioteca.html" class="text-blue-500 text-sm">Ver más →</a>
+        </div>
+
+        <div class="glass p-4">
+            <img src="https://www.libreriaespanola.com/wp-content/uploads/2022/05/05057347.jpg" class="rounded-lg mb-4">
+            <h4 class="font-semibold">A través de mi ventana</h4>
+            <p class="text-sm opacity-60">Drama romántico</p>
+
+            <a href="biblioteca.html" class="text-blue-500 text-sm">Ver más →</a>
+        </div>
+
+        <div class="glass p-4">
+            <img src="https://statics.uniradioinforma.com/2023/07/crop/64a330d58847f__940x940.webp" class="rounded-lg mb-4">
+            <h4 class="font-semibold">Romper el círculo</h4>
+            <p class="text-sm opacity-60">Drama emocional</p>
+
+            <a href="biblioteca.html" class="text-blue-500 text-sm">Ver más →</a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="text-center py-6 mt-10 text-sm">
+    <p>© 2026 Entre Páginas 💙</p>
+</footer>
+
+<script>
+document.getElementById("menu-btn").addEventListener("click", ()=>{
+    document.getElementById("mobile-menu").classList.toggle("hidden");
+});
+</script>
+
+</body>
+</html>
